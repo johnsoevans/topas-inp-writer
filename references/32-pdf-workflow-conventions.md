@@ -88,8 +88,8 @@ adps_scale = 2 aa (Abs(1 - delt1 / X - delt2 / X^2 + (Qb^2) X^2));
 
 ## G(r) Generation
 
-**(PDF20) PDF generation has not been fully tested in TOPilot.** Ask the user to supply a G(r) in `.xy` or `.xye` format if possible. If the TOPAS PDF generation procedure (`references/08-pdf-generation.md`) is needed, check that the files don't contain `continue_after_convergence` with an effectively unlimited number of cycles (the bounded-run rule in SKILL.md).
+**(PDF20) PDF generation has not been fully tested in TopasAId.** Ask the user to supply a G(r) in `.xy` or `.xye` format if possible. If the TOPAS PDF generation procedure (`references/08-pdf-generation.md`) is needed, check that the files don't contain `continue_after_convergence` with an effectively unlimited number of cycles (the bounded-run rule in SKILL.md).
 
 ## Miscellaneous
 
-**(PDF21) Closing warning.** At the end of a PDF refinement run (not after every reply), give exactly this warning to the user, immediately before the TOPilot version line that ends the report in `27`: "TOPilot has limited rules on PDF generation and model development.  All instrument- and model-related parameters must be checked by the user".
+**(PDF21) Closing warning.** At the end of a PDF refinement run (not after every reply), give exactly this warning to the user, immediately before the TopasAId version line that ends the report in `27`: "TopasAId has limited rules on PDF generation and model development.  All instrument- and model-related parameters must be checked by the user".

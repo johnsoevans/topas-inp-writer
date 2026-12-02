@@ -68,7 +68,7 @@ TABLE_HEADER_FILL = "D9E2F3"
 HYPERLINK_COLOR = RGBColor(0x05, 0x63, 0xC1)
 
 
-def _topilot_version():
+def _topasaid_version():
     """First line of version.txt looks like "v1.0.20 from GitHub" -- return "1.0.20".
     version.txt ships with every install, in this format, so no fallback is needed."""
     with open(VERSION_FILE, "r", encoding="utf-8") as f:
@@ -77,7 +77,7 @@ def _topilot_version():
 
 
 DEFAULT_DISCLAIMER = (
-    f"This refinement was performed with TOPilot ({_topilot_version()}), it is the "
+    f"This refinement was performed with TopasAId ({_topasaid_version()}), it is the "
     "user's responsibility to judge its scientific content."
 )
 
@@ -116,7 +116,7 @@ def _add_hyperlink(paragraph, url, text):
 
 def _add_table(doc, header, rows):
     table = doc.add_table(rows=1, cols=len(header))
-    table.style = "TOPilotTable"
+    table.style = "TopasAIdTable"
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     hdr_cells = table.rows[0].cells
     for i, h in enumerate(header):
@@ -150,7 +150,7 @@ def build_report(title, date, sections, out_path, images=None, plots=None, files
     plots: list of (caption, url) tuples, rendered as an "Interactive Plots" section of hyperlinks --
       for a link to an interactive artifact/page, not an embedded image.
     files: list of plain strings, rendered as a "Files" section bullet list.
-    disclaimer: final paragraph, styled distinctly (TOPilotDisclaimer); pass "" to omit.
+    disclaimer: final paragraph, styled distinctly (TopasAIdDisclaimer); pass "" to omit.
     """
     doc = Document(template_path)
 
@@ -172,13 +172,13 @@ def build_report(title, date, sections, out_path, images=None, plots=None, files
         for caption, path in images:
             doc.add_picture(path, width=Inches(6))
             doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
-            cap = doc.add_paragraph(caption, style="TOPilotCaption")
+            cap = doc.add_paragraph(caption, style="TopasAIdCaption")
             cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     if plots:
         doc.add_heading("Interactive Plots", level=1)
         for caption, url in plots:
-            p = doc.add_paragraph(style="TOPilotCaption")
+            p = doc.add_paragraph(style="TopasAIdCaption")
             _add_hyperlink(p, url, caption)
 
     if files:
@@ -187,7 +187,7 @@ def build_report(title, date, sections, out_path, images=None, plots=None, files
             doc.add_paragraph(f, style="List Bullet")
 
     if disclaimer:
-        doc.add_paragraph(disclaimer, style="TOPilotDisclaimer")
+        doc.add_paragraph(disclaimer, style="TopasAIdDisclaimer")
 
     doc.save(out_path)
     return out_path

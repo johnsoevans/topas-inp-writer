@@ -5,7 +5,7 @@ Run the wizard, then build the refinement it describes. `$ARGUMENTS`, if given, 
 One Bash call, this exact command, **`run_in_background: true`**:
 
 ```
-python ~/.claude/skills/topas-inp-writer/scripts/topilot_wizard.py --from-claude
+python ~/.claude/skills/topas-inp-writer/scripts/topasaid_wizard.py --from-claude
 ```
 
 `python` is the launcher; if it isn't Python 3 here, substitute the one the skill's launcher rule settles on (`py`, `python3`). Append `--workflow $ARGUMENTS` only if `$ARGUMENTS` is non-empty. No `;` chaining and no variable assignment — either misses the permission allowlist prefix and prompts every run.
@@ -27,6 +27,6 @@ Non-zero means error, cancelled, or timed out. A closed window must never become
 
 ## 3. Build it
 
-Invoke the **topilot-build** skill with the job file's path as its argument. If it is not available, read `~/.claude/commands/topilot-build.md` and follow it against that path.
+Invoke the **topasaid-build** skill with the job file's path as its argument. If it is not available, read `~/.claude/commands/topasaid-build.md` and follow it against that path.
 
 That file is the single definition of how a job file becomes an `.inp` — it is also what a standalone wizard launch calls, so **never restate its rules here**; two copies drift.

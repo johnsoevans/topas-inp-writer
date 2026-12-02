@@ -1,6 +1,12 @@
 # Changelog
 
-## 1.2.0 - 2026-10.18
+## 1.3.0 - 2026-12-02
+- added a 33-topas-editor.md summarising topas-editor
+- new neutron rules in 27-rietveld-workflow-conventions.md: GSAS log-binned TOF data, preferred orientation with neutrons, fixing difc
+- renamed TOPilot to TopasAId: scripts/topasaid_wizard.py, scripts/topasaid.pyw, /topasaid-wizard, /topasaid-build, references/topasaid_prewritten_prompts.md
+- needs topas-editor 2.1.0 or later for the menu wizard and prompt lists
+
+## 1.2.0 - 2026-10-18
 - changes to control infinite continue_after_convergence
 - minor rule inconsistencies corrected
 - simple PDF fitting rules and examples

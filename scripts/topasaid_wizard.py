@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-topilot_wizard.py -- collect the fields needed to write a TOPAS .inp and write
+topasaid_wizard.py -- collect the fields needed to write a TOPAS .inp and write
 them to a JSON job file.
 
 This dialog holds NO TOPAS knowledge and no Claude coupling. It is a form that
 writes JSON. All refinement knowledge lives in the topas-inp-writer skill and
-in the /topilot-wizard slash command.
+in the /topasaid-wizard slash command.
 
-    python topilot_wizard.py [--out <path to job file>] [--workflow rietveld]
+    python topasaid_wizard.py [--out <path to job file>] [--workflow rietveld]
 
 --out is an optional testing override. In normal use the wizard derives the job
 file's path itself from the data file chosen in the form, so a caller cannot
@@ -604,7 +604,7 @@ class PhaseSettingsDialog(tk.Toplevel):
             ttk.Separator(frm).grid(row=r, column=0, columnspan=4, sticky="ew", pady=10)
             r += 1
 
-        ttk.Label(frm, text="Optional, per phase — unset means TOPilot decides",
+        ttk.Label(frm, text="Optional, per phase — unset means TopasAId decides",
                   foreground="grey").grid(row=r, column=0, columnspan=4, sticky="w",
                                           pady=(0, 6))
         r += 1
@@ -984,8 +984,8 @@ class Wizard(tk.Tk):
         self.space_groups = load_space_groups(self.warnings)
         self.hovertext = load_hovertext()
 
-        self.title("TOPilot wizard test version "
-                   "[enter compulsory starred items; non-compulsory can be left to TOPilot]")
+        self.title("TopasAId wizard "
+                   "[enter compulsory starred items; non-compulsory can be left to TopasAId]")
         self._style()
         self._build()
         # --workflow picks the opening analysis instead of the opening tab.
@@ -1177,7 +1177,7 @@ class Wizard(tk.Tk):
             # A Tooltip is bound at construction, so this text cannot depend
             # on the current state.
             Tooltip(cb, "Black label if you activated it yourself.  Grey label "
-                        "if TOPilot switched it on to meet your other choices.")
+                        "if TopasAId switched it on to meet your other choices.")
             cb.pack(side="left", padx=(0, 14))
             self.analysis[key], self.analysis_boxes[key] = var, cb
 
@@ -1190,7 +1190,7 @@ class Wizard(tk.Tk):
         """Free-text notes: one widget above the tab strip, shared by every tab.
         A copy per tab would be N widgets that can disagree."""
         f = ttk.LabelFrame(self._host,
-                           text=" 2 · Non-standard additional text instructions for TOPilot ",
+                           text=" 2 · Non-standard additional text instructions for TopasAId ",
                            style="Section.TLabelframe", padding=(10, 6))
         f.grid(row=1, column=0, sticky="ew", padx=12, pady=(0, 6))
         f.columnconfigure(0, weight=1)
@@ -1285,7 +1285,7 @@ class Wizard(tk.Tk):
         self.slits = TriState(f, [("Fixed slits", "fixed"),
                                   ("Variable slits", "variable")], width=24)
         self.slits.grid(row=5, column=1, sticky="w", padx=6, pady=(6, 0))
-        Tooltip(self.slits, "Select slit type.  TOPilot will attempt to determine "
+        Tooltip(self.slits, "Select slit type.  TopasAId will attempt to determine "
                             "this if not specified.")
 
         # iters, continue_after_convergence and do_errors mean the same thing in
@@ -1309,7 +1309,7 @@ class Wizard(tk.Tk):
         self.do_errors = yes_no(b, width=16)
         self.do_errors.grid(row=2, column=1, columnspan=2, sticky="w",
                             padx=(6, 0), pady=(6, 0))
-        Tooltip(self.do_errors, "Left unset, TOPilot enables it when esds matter — "
+        Tooltip(self.do_errors, "Left unset, TopasAId enables it when esds matter — "
                                 "on a converged cycle and at the end.")
 
     def _build_notebook(self):
@@ -1408,7 +1408,7 @@ class Wizard(tk.Tk):
             row=2, column=0, sticky="w", pady=(6, 0))
 
         # --- optional: three collapsible groups, all closed
-        opt = ttk.LabelFrame(tab, text="Optional — TOPilot decides if unset",
+        opt = ttk.LabelFrame(tab, text="Optional — TopasAId decides if unset",
                              padding=(8, 6))
         opt.grid(row=2, column=0, sticky="ew")
         opt.columnconfigure(0, weight=1)
@@ -1427,7 +1427,7 @@ class Wizard(tk.Tk):
         tab.columnconfigure(0, weight=1)
 
         panel = ttk.LabelFrame(
-            tab, text="Analysis stages (a default TOPilot protocol is already set)",
+            tab, text="Analysis stages (a default TopasAId protocol is already set)",
             padding=(8, 6))
         panel.grid(row=0, column=0, sticky="ew")
         panel.columnconfigure(0, weight=1)
@@ -1568,7 +1568,7 @@ class Wizard(tk.Tk):
                                   textvariable=self.contents_var)
         self.contents.pack(side="left", padx=(6, 0))
         Tooltip(self.contents, "One formula unit, e.g. Pb S O4 — not multiplied "
-                               "by Z. TOPilot works out Z if left blank below.")
+                               "by Z. TopasAId works out Z if left blank below.")
         ttk.Label(self.contents_frame, text="  Z").pack(side="left")
         self.solve_z = ttk.Entry(self.contents_frame, width=4)
         self.solve_z.pack(side="left", padx=(4, 0))
@@ -1594,7 +1594,7 @@ class Wizard(tk.Tk):
         ttk.Label(tab, foreground="grey", justify="left", wraplength=620,
                   text="PDF generation from raw data and refinement against G(r). "
                        "The controls are not built yet — tick the box and describe "
-                       "what you want in section 2, and TOPilot will work from "
+                       "what you want in section 2, and TopasAId will work from "
                        "that.").pack(anchor="w", pady=(2, 0))
 
     def _build_seqpara_tab(self):
@@ -2161,7 +2161,7 @@ class Wizard(tk.Tk):
             widget.configure(state="disabled" if tof else "normal")
         self.tof_note.configure(
             text=("Time-of-flight: slits, axial model and 2θ offset do not apply, "
-                  "and the peak shape is left to TOPilot." if tof else ""))
+                  "and the peak shape is left to TopasAId." if tof else ""))
         self.two_theta_label.configure(text="Range (TOF / d)" if tof else "2θ range")
 
         # The seeded 70 is degrees, so it must not carry onto a ToF axis -- but
@@ -2596,7 +2596,7 @@ class Wizard(tk.Tk):
         instrument -- because naming the file is itself the instruction."""
         path = filedialog.askopenfilename(
             title="Load a job file", initialdir=self.last_dir(),
-            filetypes=[("TOPilot job", "*_job.json"), ("JSON", "*.json"),
+            filetypes=[("TopasAId job", "*_job.json"), ("JSON", "*.json"),
                        ("All files", "*.*")])
         if not path:
             return
@@ -3080,12 +3080,12 @@ def launch_claude(job_path: Path) -> str | None:
         return ("Claude CLI not found on PATH.\n\n"
                 "The job file has been saved. Install the CLI, or open a "
                 "terminal in that folder and run:\n\n"
-                f"    claude \"/topilot-build {job_path.as_posix()}\"")
+                f"    claude \"/topasaid-build {job_path.as_posix()}\"")
 
     # cwd is the job's home -- the folder the .inp goes in, which is where
     # every other file for this job also belongs.
     work_dir = job_path.parent
-    prompt = f"/topilot-build {job_path.as_posix()}"
+    prompt = f"/topasaid-build {job_path.as_posix()}"
     # A literal string, not a list: Popen hands it to CreateProcess as-is on
     # Windows, so the quoting is exactly what is written here. /k keeps the
     # console open once Claude exits.
@@ -3122,7 +3122,7 @@ def main(argv: list[str] | None = None, from_claude: bool | None = None) -> int:
     # process?
     #   driven     -> write the job file, print it, exit 0; Claude reads stdout.
     #   standalone -> write the job file, open a Claude CLI session on it.
-    # TOPilot.pyw passes from_claude=False. CLAUDECODE is a safety net so a bare
+    # topasaid.pyw passes from_claude=False. CLAUDECODE is a safety net so a bare
     # run inside a Claude session cannot spawn a stray terminal; --out and
     # --no-launch are the testing escapes.
     if from_claude is None:
@@ -3159,7 +3159,7 @@ def main(argv: list[str] | None = None, from_claude: bool | None = None) -> int:
         try:
             root = tk.Tk()
             root.withdraw()
-            messagebox.showwarning("TOPilot wizard", problem)
+            messagebox.showwarning("TopasAId wizard", problem)
             root.destroy()
         except Exception:
             print(problem, file=sys.stderr)

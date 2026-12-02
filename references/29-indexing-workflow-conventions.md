@@ -77,7 +77,7 @@ prm plor 0.5 min 0.001 max 1
 
 ### Stage 4 - final fit in TOPAS and export
 
-**(FI20) The final model is several `xo_Is` groups in one `xdd`:** shared TCHZ for the main phase, a further TCHZ per further width population, and a free-width group floored per (FI6) for anything matching neither (broad, amorphous, or a sharper foreign phase). Save it and its outputs in the working directory - where the data lives, or where topilot-wizard says - never in a scratch or temporary directory.
+**(FI20) The final model is several `xo_Is` groups in one `xdd`:** shared TCHZ for the main phase, a further TCHZ per further width population, and a free-width group floored per (FI6) for anything matching neither (broad, amorphous, or a sharper foreign phase). Save it and its outputs in the working directory - where the data lives, or where topasaid-wizard says - never in a scratch or temporary directory.
 
 **(FI21) Before finalising, reset the shared TCHZ to small starting values, re-refine, and compare Rwp with the staged result.** It is the same mandatory false-minimum check as for Rietveld (the false-minimum re-check rule in `references/27-rietveld-workflow-conventions.md`): correlated TCHZ terms can settle in a false minimum with no visible symptom. Run it even on a clean convergence and report it either way; adopt the reset run if it converges lower. Within ~0.1% Rwp prefer the physically valid shape, and never carry imaginary-Gaussian terms forward.
 

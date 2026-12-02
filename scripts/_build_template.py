@@ -53,13 +53,13 @@ def build_template():
     h2.font.color.rgb = HEADING_COLOR
 
     # Disclaimer style: small italic, based on Normal so it inherits Arial/10pt.
-    disclaimer = doc.styles.add_style("TOPilotDisclaimer", WD_STYLE_TYPE.PARAGRAPH)
+    disclaimer = doc.styles.add_style("TopasAIdDisclaimer", WD_STYLE_TYPE.PARAGRAPH)
     disclaimer.base_style = normal
     disclaimer.font.italic = True
     disclaimer.font.size = Pt(8)
 
     # Caption style for plot links / file listings.
-    caption = doc.styles.add_style("TOPilotCaption", WD_STYLE_TYPE.PARAGRAPH)
+    caption = doc.styles.add_style("TopasAIdCaption", WD_STYLE_TYPE.PARAGRAPH)
     caption.base_style = normal
     caption.font.size = Pt(9)
 
@@ -67,7 +67,7 @@ def build_template():
     # cloning Word's builtin "Table Grid" so borders come for free, then
     # renaming/restyling it under our own name.
     grid = doc.styles["Table Grid"]
-    table_style = doc.styles.add_style("TOPilotTable", WD_STYLE_TYPE.TABLE)
+    table_style = doc.styles.add_style("TopasAIdTable", WD_STYLE_TYPE.TABLE)
     table_style.base_style = grid
     table_style.font.name = BASE_FONT
     table_style.font.size = BASE_SIZE

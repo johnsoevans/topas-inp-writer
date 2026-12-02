@@ -1,6 +1,6 @@
 # Automatic phase identification as samples are measured on diffractometer
 
-## General instructions for TOPilot examples
+## General instructions for TopasAId examples
 1. Forget any previous work you've done on this example and start from scratch.
 1. Use the minimum number of prompts this session, allow anything you can.  
 1. Don't look at other files on this computer which may have previous examples of the problem.

@@ -3,11 +3,13 @@
 Source repo for the `topas-inp-writer` Claude Code skill (see [SKILL.md](SKILL.md) for
 what the skill does). This repo exists to back up the skill and to serve versioned
 `.zip` downloads for installing it on other machines.
+Contributions from John S.O. Evans, Alan A. Coelho, Oliver J. Wagstaff.
+See [NOTICE](NOTICE) for third-party copyright.
 
 ## Repo layout
 
 - `SKILL.md` — the skill definition Claude Code reads (name/description + instructions).
-- `references/` — TOPAS Technical Reference Manual, split by chapter.
+- `references/` — Information derived from the TOPAS Technical Reference Manual, split by chapter.
 - `scripts/` — helper Python scripts the skill shells out to.
 - `example_inp_files/` — curated worked examples.
 - `VERSION` — single line, current version number (semver). Bumped on every release.
@@ -43,9 +45,9 @@ worrying about accidentally re-releasing.
 
 The workflow also builds the release `.zip` itself from a filtered copy of the repo
 (see `.github/release-exclude.txt`) rather than using GitHub's automatic full-repo
-zipball — so `README.md`, `CHANGELOG.md`, `LICENSE`, `VERSION`, `.gitignore`, and
-`.github/` are left out. The zip only contains the actual skill payload
-(`SKILL.md`, `references/`, `scripts/`, `example_inp_files/`), wrapped in a single
+zipball — so `README.md`, `CHANGELOG.md`, `VERSION`, `.gitignore`, and
+`.github/` are left out. The zip contains the skill payload
+(`SKILL.md`, `references/`, `scripts/`, `example_inp_files/`) plus `LICENSE` and `NOTICE`, wrapped in a single
 top-level `topas-inp-writer/` folder. To change what's excluded from future
 releases, edit `.github/release-exclude.txt`.
 

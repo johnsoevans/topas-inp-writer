@@ -4,7 +4,7 @@ Practical strategy conventions for running Rietveld/Pawley refinements, learned 
 
 Every rule carries a stable tag like `(R7)` so it can be cited or changed precisely ("change R7"). The number is a tag, not a position: headings group rules for readability only, and a new rule takes the next free number and sits under the heading it belongs to, even if that puts it out of numeric order.
 
-**The next free R number is R80.** Update this line whenever a rule is added.
+**The next free R number is R83.** Update this line whenever a rule is added.
 
 **R-numbers are confined to this file.** Nothing else in the skill — `SKILL.md`, other `references/*.md`, `scripts/*.py`, `example_inp_files/`, `test_examples/` — cites a rule by number, because those citations go stale silently if this file is renumbered. Elsewhere, refer to a rule by topic (e.g. "the rule on copying the `.out` back over the `.inp` in `references/27-rietveld-workflow-conventions.md`").
 
@@ -171,7 +171,7 @@ When asked to write a final report/summary of a Rietveld or Pawley refinement (a
 
 **(R56)** End with this line, as its own final line, with `{VERSION}` replaced by the version number read from this skill's own `version.txt` (always present as part of the installation; its first line looks like `v1.0.20 from GitHub` -- take just the dotted number after `v` and before any trailing text, e.g. `1.0.20`):
 ```
-This refinement was performed with TOPilot ({VERSION}), it is the user's responsibility to judge its scientific content.
+This refinement was performed with TopasAId ({VERSION}), it is the user's responsibility to judge its scientific content.
 ```
 
 These requirements are independent of the instrument-specific sections above (Cu lab XRD, synchrotron, neutron) — apply them to every final report regardless of data source.
@@ -222,4 +222,10 @@ Most standard Rietveld rules above still apply here. The rules below split by tr
 
 ## Neutron data (CW or TOF)
 
-*(Not yet populated — add conventions here when a neutron refinement session establishes them as necessary. Likely topics: CW neutron peak-shape macro choices, TOF-specific peak-shape family (see `references/04-peak-generation-and-peak-type.md`), absence of a Kα1/Kα2 doublet so the R4 pairing does not apply.)*
+*(Not yet fully populated — add more conventions here when a neutron refinement session establishes them as necessary. Likely topics: CW neutron peak-shape macro choices, TOF-specific peak-shape family (see `references/04-peak-generation-and-peak-type.md`), absence of a Kα1/Kα2 doublet so the R4 pairing does not apply.)*
+
+**(R80) GSAS time of flight data may be logarithmically binned - correct this but warn the user.** Header may include text like "Y multiplied by the bin widths" in which case correct y when converting to an xye file (divide y and its esd by the bin width) rather than applying a scale_pks in TOPAS.
+
+**(R81) Don't test preferred orientation with neutron data unless requested or strongly suggested by data** (e.g. a systematic misfit confined to one reflection family, such as 00l in a layered compound). Large neutron samples are less prone to preferred orientation.
+
+**(R82) For time of flight data difc should normally be fixed for at least one bank of data.**  difc will be calibrated on a known standard and should be fixed for the highest quality bank.  Values for other banks could be refined.  difa and tzero can be refined but values should not vary greatly from calibrated values.  In a time of flight plus X-ray combined refinement difc could be refined for all banks to calibrate against the known unit cell and wavelength from the x-ray fit.

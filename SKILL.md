@@ -128,6 +128,7 @@ Open only what's relevant.
 **Lookup:**
 - `references/scripts.md` — full usage, options and limitations of every script in `scripts/`.
 - `references/system-files-index.md` — what each `.inc` library (incl. auto-included `topas.inc`) and `.txt` data table contains; check the real `topas.inc` before assuming a macro is undefined.
+- `references/33-topas-editor.md` — the topas-editor VS Code extension ("the menus", ctrl-t keys, Send/Run TC, building an INP via menus); citation.
 - `references/21-keyword-index.md` — keywords by data structure (`Ttop`, `Tglobal`, `Txdd`, …): does it exist, where is it valid.
 - `references/20-miscellaneous.md` (form factors, PDB import, threading, background stability, seeding), `23-gui-functionality.md`, `00-introduction.md`, `24-bibliography.md`.
 

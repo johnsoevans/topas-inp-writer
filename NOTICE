@@ -1,0 +1,11 @@
+topas-inp-writer
+Copyright (c) 2026 Durham University (contributions of John S.O. Evans
+and Oliver J. Wagstaff) and Alan A. Coelho
+
+Original code and documentation are licensed under the MIT License (see LICENSE).
+
+The files in references/ derived from the TOPAS Technical Reference Manual
+remain Copyright (c) Alan A. Coelho and are included with permission. They are
+not covered by the MIT License.
+
+CIF files in test_examples/ marked "ICSD-for-WWW" are Copyright FIZ-Karlsruhe.

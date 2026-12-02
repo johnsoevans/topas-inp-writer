@@ -3,5 +3,4 @@
 .gitignore
 /README.md
 CHANGELOG.md
-LICENSE
 VERSION

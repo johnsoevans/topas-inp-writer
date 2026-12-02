@@ -1,6 +1,6 @@
-# Topas AI prewritten prompts
+# TopasAId prewritten prompts
 
-Each prompt is a `## Title` section below. `Topas AI: run prewritten prompt` reads
+Each prompt is a `## Title` section below. `TopasAId: run prewritten prompt` reads
 this file, lists the titles for the user to pick from, then sends the matching
 User prompt / System prompt pair to the Claude CLI with the active .inp file's
 text piped via stdin.  It's useful to send a shorter user prompt but not essential.
@@ -157,7 +157,7 @@ markdown report, no explanation, no code fences.
 
 ---
 
-## [Add your own prompts in users\\.claude\\skills\\topilot_my_prompts.md]
+## [Add your own prompts in users\\.claude\\skills\\topasaid_my_prompts.md]
 
 Output: none
 OpenAs: none
